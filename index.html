@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trendify | Professional Invoice Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="no-print">
+        <div class="nav-container">
+            <div class="logo-text">
+                <img src="logo.png" alt="Trendify Logo" class="nav-logo">
+                <span>Trendify</span>
+            </div>
+            <div class="nav-actions">
+                <button id="nextBtn" class="btn btn-secondary">Next Invoice</button>
+                <button id="whatsappBtn" class="btn btn-whatsapp">Send via WhatsApp</button>
+                <button id="emailBtn" class="btn btn-email">Email Bill</button>
+                <button id="reportBtn" class="btn btn-secondary">Sales Report</button>
+                <button id="printBtn" class="btn btn-primary">Generate & Print PDF</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Generator Side -->
+        <section class="generator-panel no-print">
+            <div class="card">
+                <h3>Customer Details</h3>
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label for="custName">Customer Name</label>
+                        <input type="text" id="custName" placeholder="e.g. John Doe">
+                    </div>
+                    <div class="input-group">
+                        <label for="custEmail">Email Address</label>
+                        <input type="email" id="custEmail" placeholder="e.g. john@example.com">
+                    </div>
+                    <div class="input-group">
+                        <label for="custPhone">Phone Number (WhatsApp)</label>
+                        <input type="tel" id="custPhone" placeholder="e.g. 1234567890">
+                    </div>
+                    <div class="input-group full-width">
+                        <label for="custAddr">Address</label>
+                        <textarea id="custAddr" rows="2" placeholder="e.g. 123 Fashion St, New York"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Invoice Details</h3>
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label for="invNo">Invoice Number</label>
+                        <input type="text" id="invNo" value="INV-2024-001">
+                    </div>
+                    <div class="input-group">
+                        <label for="invDate">Date</label>
+                        <input type="date" id="invDate">
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>Item Details</h3>
+                    <button id="addItemBtn" class="btn btn-small btn-orange">+ Add Item</button>
+                </div>
+                <div class="items-editor">
+                    <table id="inputTable">
+                        <thead>
+                            <tr>
+                                <th>Item Description</th>
+                                <th width="80">Qty</th>
+                                <th width="120">Price</th>
+                                <th width="40"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="itemsList">
+                            <!-- JS will inject rows here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Preview Side -->
+        <section class="preview-panel">
+            <div id="invoice" class="invoice-paper">
+                <header class="invoice-header">
+                    <div class="brand">
+                        <img src="logo.png" alt="Trendify Logo" class="invoice-logo">
+                        <div class="brand-info">
+                            <h1>Trendify</h1>
+                            <p>Premium Western Wear</p>
+                        </div>
+                    </div>
+                    <div class="invoice-meta">
+                        <h2>INVOICE</h2>
+                        <p><strong>No:</strong> <span id="prevInvNo">INV-2024-001</span></p>
+                        <p><strong>Date:</strong> <span id="prevInvDate">2024-04-19</span></p>
+                    </div>
+                </header>
+
+                <div class="invoice-addresses">
+                    <div class="from">
+                        <h5>From:</h5>
+                        <p><strong>Trendify Shop</strong></p>
+                        <p>456 Style Avenue,</p>
+                        <p>Fashion Hub, NY 10001</p>
+                        <p>Contact: +1 234 567 890</p>
+                    </div>
+                    <div class="to">
+                        <h5>To:</h5>
+                        <p><strong id="prevCustName">Customer Name</strong></p>
+                        <p id="prevCustEmail">customer@email.com</p>
+                        <p id="prevCustAddr" class="address-text">Customer Address</p>
+                    </div>
+                </div>
+
+                <table class="invoice-table">
+                    <thead>
+                        <tr>
+                            <th width="40">Sl.No</th>
+                            <th>Description</th>
+                            <th width="60">Qty</th>
+                            <th width="120">Unit Price</th>
+                            <th width="120">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="prevItemsList">
+                        <!-- JS will inject rows here -->
+                    </tbody>
+                </table>
+
+                <div class="invoice-footer">
+                    <div class="note">
+                        <p><strong>Notes:</strong></p>
+                        <p>Thank you for shopping with Trendify! We hope to see you again soon.</p>
+                        <p class="elegant-note">Explore the latest trends at www.trendify.com</p>
+                    </div>
+                    <div class="totals">
+                        <div class="total-row">
+                            <span>Subtotal:</span>
+                            <span id="subTotal">Rs. 0.00</span>
+                        </div>
+                        <div class="total-row">
+                            <span>GST (5%):</span>
+                            <span id="gstAmount">Rs. 0.00</span>
+                        </div>
+                        <div class="total-row grand-total">
+                            <span>Grand Total:</span>
+                            <span id="grandTotal">Rs. 0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="thank-you">
+                    <p>Thank you for shopping</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Sales Report Modal -->
+    <div id="reportModal" class="modal-overlay hidden no-print">
+        <div class="modal-content report-card">
+            <div class="modal-header">
+                <h2>Sales Performance Report</h2>
+                <button id="closeReportBtn" class="close-modal">&times;</button>
+            </div>
+            
+            <div class="report-stats">
+                <div class="stat-card">
+                    <span class="stat-label">Total Invoices</span>
+                    <span id="statInvoices" class="stat-value">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Total Revenue</span>
+                    <span id="statRevenue" class="stat-value">Rs. 0.00</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Total GST</span>
+                    <span id="statGST" class="stat-value">Rs. 0.00</span>
+                </div>
+            </div>
+
+            <div class="report-table-container">
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>Inv No</th>
+                            <th>Date</th>
+                            <th>Customer</th>
+                            <th class="text-right">Total (Inc. GST)</th>
+                            <th class="text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reportItems">
+                        <!-- JS will inject rows here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="modal-actions">
+                <button id="downloadCsvBtn" class="btn btn-whatsapp">View Sales CSV</button>
+                <button id="clearHistoryBtn" class="btn btn-remove">Clear History</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
